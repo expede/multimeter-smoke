@@ -11,3 +11,4 @@ steps:
     image: multimeter
     commands:
       - multimeter-isolation-check
+      - echo FORK-PIPELINE-RAN
