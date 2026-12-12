@@ -1,19 +1,12 @@
-# Milestone 2: A/A noise baseline for Automerge (see automerge-noise.sh).
-#
-# Copy to `.woodpecker/noise.yaml` in the repo that runs it (for now
-# `expede/multimeter-smoke`), then use "Run pipeline" with optional variables
-# AUTOMERGE_REF, ROUNDS, TIER. Raise the repo's timeout first: ten fast-tier
-# rounds take well over the default 60 minutes.
+# A/A noise baseline for Automerge (multimeter's pipelines/automerge-noise.sh).
+# "Run pipeline" variables: AUTOMERGE_REF, ROUNDS, TIER, FILTER, ASLR.
 when:
   - event: manual
-
-labels:
-  lane: bench
 
 skip_clone: true
 
 steps:
   - name: noise
-    image: bash
+    image: multimeter
     commands:
       - multimeter-noise-automerge

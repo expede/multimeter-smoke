@@ -1,26 +1,20 @@
-# Milestone 1 smoke test: steps start on the housekeeping core, and can move a
-# command onto every core (build) or the bench cores (measure).
-#
-# Read from this repo by Woodpecker's default config lookup. From milestone 4
-# on, pipelines come from multimeter's config extension instead.
+# Steps start on the housekeeping core and can move a command onto every core
+# (build) or onto the bench cores (measure).
 when:
   - event: push
     branch: ${CI_REPO_DEFAULT_BRANCH}
-  - event: manual
-
-labels:
-  lane: bench
 
 steps:
   - name: where
-    image: bash
+    image: multimeter
     commands:
+      - id
       - nproc
       - grep Cpus_allowed_list /proc/self/status
-      - echo "isolated $(cat /sys/devices/system/cpu/isolated)"
+      - echo "nohz_full $(cat /sys/devices/system/cpu/nohz_full)"
 
   - name: pinned
-    image: bash
+    image: multimeter
     commands:
       - multimeter-build grep Cpus_allowed_list /proc/self/status
       - multimeter-bench grep Cpus_allowed_list /proc/self/status

@@ -1,0 +1,13 @@
+# Isolation checks for the bench VM (multimeter's pipelines/isolation-check.sh).
+# Run twice on the default branch, once on another branch, then once more on
+# the default branch.
+when:
+  - event: manual
+
+skip_clone: true
+
+steps:
+  - name: isolation
+    image: multimeter
+    commands:
+      - multimeter-isolation-check
