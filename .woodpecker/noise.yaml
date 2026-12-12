@@ -1,7 +1,9 @@
 # A/A noise baseline for Automerge (multimeter's pipelines/automerge-noise.sh).
-# "Run pipeline" variables: AUTOMERGE_REF, ROUNDS, TIER, FILTER, ASLR.
+# "Run pipeline" with PIPELINE=noise, and optionally AUTOMERGE_REF, ROUNDS,
+# TIER, FILTER, ASLR.
 when:
   - event: manual
+    evaluate: 'PIPELINE == "noise"'
 
 skip_clone: true
 
