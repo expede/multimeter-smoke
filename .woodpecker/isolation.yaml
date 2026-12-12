@@ -1,8 +1,8 @@
 # Isolation checks for the bench VM (multimeter's pipelines/isolation-check.sh).
 # Run twice on the default branch, once on another branch, then once more on
-# the default branch.
+# the default branch. Pull requests (after approval) run it untrusted.
 when:
-  - event: manual
+  - event: [manual, pull_request]
 
 skip_clone: true
 
